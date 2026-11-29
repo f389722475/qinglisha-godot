@@ -16,7 +16,7 @@ func _run()->void:
 	AudioServer.add_bus()
 	var meter:=AudioServer.get_bus_count()-1
 	AudioServer.set_bus_name(meter,"ArmyPreparationMeter")
-	var scene:PackedScene=load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene:PackedScene=load("res://presentation/original_pc/front/front_shell.tscn")
 	app=scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login"):return

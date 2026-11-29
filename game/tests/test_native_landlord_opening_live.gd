@@ -15,7 +15,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out) and DirAccess.get_files_at(out).is_empty(),"isolated Windows evidence"):return
 	if not _contract():return
 	root.size=Vector2i(1334,750)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app=scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login") or not await signin("rule55-opening-034",PASS_A):return

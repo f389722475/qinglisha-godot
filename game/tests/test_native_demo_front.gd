@@ -493,7 +493,7 @@ func _run()->void:
 	root.size=Vector2i(1600,720) if wide else Vector2i(1334,750)
 	# Only mute the harness master; inspect the original effect on a separate meter.
 	AudioServer.set_bus_mute(0,true);AudioServer.add_bus();var bus:=AudioServer.get_bus_count()-1;AudioServer.set_bus_name(bus,"FrontMeter")
-	var sc:PackedScene=load(ProjectSettings.get_setting("application/run/main_scene"));app=sc.instantiate();root.add_child(app)
+	var sc:PackedScene=load("res://presentation/original_pc/front/front_shell.tscn");app=sc.instantiate();root.add_child(app)
 	if not await wait_for("welcome",12):return
 	if native_layout_only:
 		await _check_retail_layout()

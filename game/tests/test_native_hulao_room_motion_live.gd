@@ -12,7 +12,7 @@ func _run() -> void:
 	create_timer(55.0).timeout.connect(func()->void:ck(false,"the room motion walkthrough timed out"))
 	root.size=Vector2i(1360,768)
 	AudioServer.set_bus_mute(0,true)
-	var sc: PackedScene=load(ProjectSettings.get_setting("application/run/main_scene"))
+	var sc: PackedScene=load("res://presentation/original_pc/front/front_shell.tscn")
 	app=sc.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",18.0) or not await tap("EnterGame") or not await wait_for("login"):return

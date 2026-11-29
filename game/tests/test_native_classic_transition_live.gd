@@ -8,7 +8,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out),"isolated Windows classic route"):return
 	create_timer(40).timeout.connect(func()->void:ck(false,"classic transition timeout"))
 	root.size=Vector2i(1600,720)
-	app=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app=(load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login") or not await signin("classic-motion-visual",PASS_A):return
 	Prefs.live().choose_motion("full")

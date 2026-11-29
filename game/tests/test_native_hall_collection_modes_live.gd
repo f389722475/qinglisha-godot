@@ -10,7 +10,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out),"isolated Windows client"):return
 	create_timer(90.0).timeout.connect(func()->void:printerr("PC_HALL_COLLECTION_MODES timeout");quit(1))
 	root.size=Vector2i(1334,750)
-	app=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app=(load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",10.0) or not await tap("EnterGame") or not await wait_for("login") \
 			or not await signin("local-collection-modes",PASS_A):return

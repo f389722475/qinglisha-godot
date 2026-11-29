@@ -13,7 +13,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out) and DirAccess.get_files_at(out).is_empty(),"Windows isolated new capture folder"):return
 	root.size=Vector2i(1334,750)
 	AudioServer.set_bus_mute(0,true)
-	var sc:=load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var sc:=load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app=sc.instantiate();root.add_child(app)
 	if not await wait_for("welcome",12):return
 	if not await tap("EnterGame") or not await wait_for("login") or not await signin("classic-mode-route-test",PASS_A):return

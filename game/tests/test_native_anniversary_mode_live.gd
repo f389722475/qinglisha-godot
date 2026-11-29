@@ -10,7 +10,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out) and DirAccess.get_files_at(out).is_empty(),"Windows isolated captures"):return
 	root.size = Vector2i(1334,750)
 	AudioServer.set_bus_mute(0,true)
-	app = (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app = (load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login") or not await signin("anniversary-layout-029",PASS_A):return
 	await frames(8)

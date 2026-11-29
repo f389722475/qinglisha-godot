@@ -9,7 +9,7 @@ func _run() -> void:
 		and DirAccess.dir_exists_absolute(out), "isolated native collection"):return
 	create_timer(45.0).timeout.connect(func() -> void: push_error("skin collection timed out"); quit(1))
 	root.size=Vector2i(1334,750)
-	app=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app=(load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",10.0) or not await tap("EnterGame") or not await wait_for("login") \
 		or not await signin("native-skin-collection",PASS_A):return

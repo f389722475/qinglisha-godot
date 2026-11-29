@@ -13,7 +13,7 @@ func _run() -> void:
 	create_timer(65.0).timeout.connect(func()->void:ck(false,"Hulao enemy modal timed out"))
 	AudioServer.set_bus_mute(0,true)
 	root.size=Vector2i(1334,750)
-	app=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app=(load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",18) or not await tap("EnterGame") or not await wait_for("login"):return
 	if not await signin("hulao-enemy-archive-045-fixture",PASS_A):return

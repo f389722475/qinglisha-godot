@@ -17,7 +17,7 @@ func _run() -> void:
 	var idx := AudioServer.get_bus_count()-1
 	AudioServer.set_bus_name(idx, "IntegrationFrontBGM")
 	AudioServer.add_bus_effect(idx, cap)
-	app = (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app = (load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome", 12.0): return
 	var music: AudioStreamPlayer = app._front_audio.music

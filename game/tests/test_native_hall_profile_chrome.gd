@@ -17,7 +17,7 @@ func _run() -> void:
 	if not ck(DisplayServer.get_name() == "Windows" and out.is_absolute_path() and "--isolated-prefs" in OS.get_cmdline_user_args(), "isolated real Windows viewport"):
 		return
 	root.size = Vector2i(1334,750)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app = scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome", 10.0):

@@ -11,7 +11,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out), "isolated Windows account entry"):return
 	create_timer(38).timeout.connect(func() -> void: ck(false, "login visual test deadline"))
 	root.size = Vector2i(1334,750)
-	app = (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app = (load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome", 12) or not await tap("EnterGame") or not await wait_for("login"):return
 	await fill("Account", "loading-visual-qa")

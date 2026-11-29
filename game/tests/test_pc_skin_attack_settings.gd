@@ -26,7 +26,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	root.size = Vector2i(1334, 750)
 	create_timer(28).timeout.connect(func() -> void: ck(false, "skin attack settings timed out"))
-	var sc: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var sc: PackedScene = load("res://presentation/original_pc/front/front_shell.tscn")
 	app = sc.instantiate()
 	root.add_child(app)
 	if not (await wait_for("welcome", 12) and await _open_user(FIRST) and await _skin_tab()): return

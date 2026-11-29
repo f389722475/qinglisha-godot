@@ -82,7 +82,7 @@ func _run() -> void:
 	AudioServer.add_bus()
 	var meter := AudioServer.get_bus_count() - 1
 	AudioServer.set_bus_name(meter, "WelcomeMeter")
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app = scene.instantiate()
 	root.add_child(app)
 	if not await _wait_for("welcome"):

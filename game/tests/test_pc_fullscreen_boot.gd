@@ -25,7 +25,7 @@ func _run() -> void:
 	create_timer(18.0).timeout.connect(func() -> void: _check(false, "test watchdog"))
 	root.size = NATIVE
 	Prefs.live().choose_motion("full")
-	var path := String(ProjectSettings.get_setting("application/run/main_scene"))
+	var path := String("res://presentation/original_pc/front/front_shell.tscn")
 	var app: Control = (load(path) as PackedScene).instantiate()
 	root.add_child(app)
 	var first := app.get_node_or_null("NativeLoading") as Boot

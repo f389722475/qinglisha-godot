@@ -11,7 +11,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out) and DirAccess.get_files_at(out).is_empty(),"fresh Windows capture"):return
 	create_timer(70.0).timeout.connect(func()->void:ck(false,"activity front proof timed out"))
 	root.size=Vector2i(1360,768)
-	app=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	app=(load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",18) or not await tap("EnterGame") or not await wait_for("login"):return
 	if not await signin("activity-list-guide-034-fixture",PASS_A):return

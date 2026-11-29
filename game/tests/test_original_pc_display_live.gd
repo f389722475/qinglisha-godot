@@ -237,7 +237,7 @@ func _run() -> void:
 		_finish()
 		return
 	root.size = Vector2i(1334, 750)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	_app = scene.instantiate() as App
 	root.add_child(_app)
 	for frame in 180:

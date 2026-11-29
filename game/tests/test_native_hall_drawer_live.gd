@@ -15,7 +15,7 @@ func _run() -> void:
 		"real Windows and fresh isolated capture directory"):
 		return
 	root.size = SIZES[0]
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app = scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome", 12) or not await tap("EnterGame") or not await wait_for("login") 		or not await signin("drawer-pc-native-022", PASS_A):

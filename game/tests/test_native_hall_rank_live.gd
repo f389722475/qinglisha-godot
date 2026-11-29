@@ -10,7 +10,7 @@ func _run() -> void:
 			and DirAccess.dir_exists_absolute(out),"isolated Windows client"):return
 	create_timer(65.0).timeout.connect(func()->void:printerr("PC_HALL_RANK timeout");quit(1))
 	root.size=Vector2i(1334,750)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app=scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",10.0) or not await tap("EnterGame") or not await wait_for("login") 			or not await signin("local-hall-rank-check",PASS_A):return

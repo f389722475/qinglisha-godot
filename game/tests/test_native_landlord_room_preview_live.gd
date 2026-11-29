@@ -10,7 +10,7 @@ func _run() -> void:
 	if not ck(DisplayServer.get_name()=="Windows" and "--isolated-prefs" in OS.get_cmdline_user_args()
 			and DirAccess.dir_exists_absolute(out) and DirAccess.get_files_at(out).is_empty(), "isolated Windows blank evidence directory"):return
 	root.size=Vector2i(1334,750)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://presentation/original_pc/front/front_shell.tscn") as PackedScene
 	app=scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login") or not await signin("happyfight-room-030",PASS_A):return

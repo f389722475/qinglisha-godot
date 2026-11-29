@@ -14,7 +14,7 @@ func _run()->void:
 	create_timer(55).timeout.connect(func()->void:ck(false,"read-only route evidence timed out"))
 	root.size=Vector2i(1334,750)
 	AudioServer.set_bus_mute(0,true)
-	var scene:PackedScene=load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene:PackedScene=load("res://presentation/original_pc/front/front_shell.tscn")
 	app=scene.instantiate()
 	root.add_child(app)
 	if not await wait_for("welcome",12) or not await tap("EnterGame") or not await wait_for("login"):return
