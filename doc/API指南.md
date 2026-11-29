@@ -1,7 +1,6 @@
 # API 指南
 
-以下是此源码快照已有的 **GDScript 内部开发接口**，不是远程 HTTP API，不承诺跨版本稳定，也不是 Mod ABI。
-
+以下是此源码快照已有的 **GDScript 内部开发接口**。
 ## 对局会话
 
 `game/application/match_session.gd` 负责把规则、AI 与 UI 连接起来：
