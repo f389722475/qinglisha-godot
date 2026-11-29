@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://presentation/liuli/opening_hand_score.gd" id="1"]
+
+[node name="OpeningHandScore" type="TextureRect"]
+offset_right = 100.0
+offset_bottom = 111.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1")
+metadata/ui_texture = &"arena.OpeningScore"
+
+[node name="Tens" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.20
+anchor_top = 0.46
+anchor_right = 0.58
+anchor_bottom = 0.81
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Units" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.42
+anchor_top = 0.46
+anchor_right = 0.80
+anchor_bottom = 0.81
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fallback" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchor_top = 0.49
+anchor_right = 1.0
+anchor_bottom = 0.78
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

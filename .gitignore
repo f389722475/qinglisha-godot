@@ -1,0 +1,8 @@
+/game/.godot/
+/game/assets/local/
+/dists/
+/out/
+__pycache__/
+*.py[cod]
+*.tmp
+*.import

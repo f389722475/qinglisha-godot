@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/original_pc/table/skills_candidate.tscn" id="1"]
+
+[node name="OriginalPCCardRules" instance=ExtResource("1")]
+use_original_pc_card_rules = true
+use_original_pc_military_modes = true

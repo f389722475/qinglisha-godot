@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/liuli/main.tscn" id="1_main"]
+
+[node name="OriginalPCMenuCandidate" instance=ExtResource("1_main")]
+use_original_pc_menu = true

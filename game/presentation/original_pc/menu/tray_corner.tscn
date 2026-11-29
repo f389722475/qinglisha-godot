@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/original_pc/corner_button.tscn" id="1_corner"]
+[ext_resource type="Script" path="res://presentation/original_pc/menu/tray_corner.gd" id="2_hit"]
+
+[node name="OriginalPCTrayCorner" instance=ExtResource("1_corner")]
+script = ExtResource("2_hit")
+glyph = 1

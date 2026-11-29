@@ -1,0 +1,63 @@
+extends RefCounted
+## Native 4.6.1.0: Model 47 / Section 11, standard Qun IDs 32045–32059.
+
+const RULESET := "guozhan-standard-practice-native-0.7"
+const HEROES := {
+	"gz_32045": {"name": "华佗", "half_fish": 3, "female": false, "avatar": 318, "camp": "qun", "skills": ["chuli", "jijiu"]},
+	"gz_32048": {"name": "袁绍", "half_fish": 4, "female": false, "avatar": 32048, "camp": "qun", "skills": ["luanji"]},
+	"gz_32050": {"name": "贾诩", "half_fish": 3, "female": false, "avatar": 32050, "camp": "qun", "skills": ["wansha", "luanwu", "weimu"]},
+	"gz_32051": {"name": "庞德", "half_fish": 4, "female": false, "avatar": 434, "camp": "qun", "skills": ["jianchu", "mashu"]},
+	"gz_32052": {"name": "张角", "half_fish": 3, "female": false, "avatar": 32, "camp": "qun", "skills": ["leiji", "guidao"]},
+	"gz_32053": {"name": "蔡文姬", "half_fish": 3, "female": true, "avatar": 57, "camp": "qun", "skills": ["beige", "duanchang"]},
+	"gz_32054": {"name": "马腾", "half_fish": 4, "female": false, "avatar": 32054, "camp": "qun", "skills": ["mashu", "xiongyi"]},
+	"gz_32055": {"name": "孔融", "half_fish": 3, "female": false, "avatar": 32055, "camp": "qun", "skills": ["mingshi", "lirang"]},
+	"gz_32056": {"name": "纪灵", "half_fish": 4, "female": false, "avatar": 32056, "camp": "qun", "skills": ["shuangren"]},
+	"gz_32057": {"name": "田丰", "half_fish": 3, "female": false, "avatar": 32057, "camp": "qun", "skills": ["sijian", "suishi"]},
+	"gz_32058": {"name": "潘凤", "half_fish": 4, "female": false, "avatar": 32058, "camp": "qun", "skills": ["kuangfu"]},
+	"gz_32059": {"name": "邹氏", "half_fish": 3, "female": true, "avatar": 32059, "camp": "qun", "skills": ["huoshui", "qingcheng"]},
+}
+const SPELLS := {
+	"chuli": {"id": 12010, "name": "除疠", "desc": "出牌阶段限一次，你可以选择至多三名势力各不相同或未确定势力的其他角色，然后你弃置你和这些角色的各一张牌。被弃置黑桃牌的角色各摸一张牌。"},
+	"jijiu": {"id": 64, "name": "急救", "desc": "你的回合外，你可以将一张红色牌当【桃】使用。"},
+	"luanji": {"id": 12011, "name": "乱击", "desc": "出牌阶段，你可以将两张手牌当【万箭齐发】使用（不能使用本回合发动此技能时已用过的花色） ，然后与你势力相同的角色打出【闪】结算结束后可以摸一张牌。"},
+	"wansha": {"id": 117, "name": "完杀", "desc": "锁定技，你的回合内，不处于濒死状态的其他角色不能使用【桃】。"},
+	"luanwu": {"id": 118, "name": "乱武", "desc": "限定技，出牌阶段，你可以令所有其他角色除非对各自距离最小的另一名角色使用一张【杀】，否则失去1点体力。"},
+	"weimu": {"id": 2117, "name": "帷幕", "desc": "锁定技，当你成为黑色锦囊牌的目标时，则取消之。"},
+	"jianchu": {"id": 364, "name": "鞬出", "desc": "当你使用【杀】指定一个目标后，你可以弃置其一张牌，若弃置的牌：是装备牌，该角色不能使用【闪】；不是装备牌，该角色获得此【杀】。"},
+	"leiji": {"id": 78, "name": "雷击", "desc": "每当你使用或打出一张【闪】时，可令任意一名角色判定，若为黑桃，你对该角色造成2点雷电伤害。"},
+	"guidao": {"id": 79, "name": "鬼道", "desc": "当一名角色的判定牌生效前，你可以打出一张黑色牌替换之。"},
+	"beige": {"id": 137, "name": "悲歌", "desc": "当一名角色受到【杀】造成的伤害后，你可以弃置一张牌，然后令其进行判定，若结果为：红桃，其回复1点体力；方块，其摸两张牌；梅花，伤害来源弃置两张牌；黑桃，伤害来源翻面。"},
+	"duanchang": {"id": 138, "name": "断肠", "desc": "锁定技，当你死亡时，你令杀死你的角色失去一张武将牌的所有技能。"},
+	"xiongyi": {"id": 2105, "name": "雄异", "desc": "限定技，出牌阶段，你可以令与你势力相同的所有角色各摸三张牌，然后若你的势力是全场角色最少的势力，则你回复1点体力。"},
+	"mingshi": {"id": 2106, "name": "名士", "desc": "锁定技，当你受到伤害时，若伤害来源有暗置的武将牌，此伤害-1。"},
+	"lirang": {"id": 2107, "name": "礼让", "desc": "当你的牌因弃置而置入弃牌堆时，你可以将其中的任意张牌交给其他角色。"},
+	"shuangren": {"id": 2147, "name": "双刃", "desc": "出牌阶段开始时，你可以与一名其他角色拼点。若你赢，你视为对其或与其势力相同的另一名角色使用一张不计入次数且无距离限制的普通【杀】；若你没赢，此阶段你不能对其他角色使用牌。"},
+	"sijian": {"id": 2109, "name": "死谏", "desc": "当你失去最后的手牌时，你可以弃置一名其他角色的一张牌。"},
+	"suishi": {"id": 2148, "name": "随势", "desc": "锁定技，当其他角色进入濒死状态时，若伤害来源为同势力角色，你摸一张牌；当其他同势力角色死亡时，你选择一项：1.失去1点体力；2.弃置所有手牌。"},
+	"kuangfu": {"id": 2149, "name": "狂斧", "desc": "当你使用【杀】对目标角色造成伤害后，你可以弃置或获得对方的一张牌。"},
+	"huoshui": {"id": 2112, "name": "祸水", "desc": "你的回合内，其他角色不能明置其武将牌。"},
+	"qingcheng": {"id": 12012, "name": "倾城", "desc": "出牌阶段，你可以弃置一张黑色牌并选择一名武将牌均明置的其他角色，然后你暗置其一张武将牌。然后若你以此法弃置的牌是装备牌，则你可以再选择另一名武将牌均明置的其他角色，暗置其一张武将牌。"},
+}
+const VOICES := {
+	64: "64_318",
+	78: "78_32",
+	79: "79_32",
+	117: "117_48",
+	118: "118_48",
+	137: "137_57",
+	138: "138_57",
+	364: "434_364",
+	2105: "2105_2054",
+	2106: "2106_2055",
+	2107: "2107_2055",
+	2109: "2109_2057",
+	2112: "2112_2059",
+	2117: "119_48",
+	2147: "2108_2056",
+	2148: "2110_2057",
+	2149: "2111_2058",
+	12010: "727_318",
+	12011: "102_41",
+	12012: "2113_2059",
+}
+const BONDS := [["gz_32048", "gz_32049"]]

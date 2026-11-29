@@ -1,0 +1,470 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://presentation/liuli/modes.gd" id="r1"]
+
+[node name="LiuliModes" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("r1")
+metadata/ui_theme = true
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.banner.identity"
+
+[node name="HeaderRibbon" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 0.47
+offset_bottom = 150.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.HeaderRibbon"
+self_modulate = Color(1, 1, 1, 0.8)
+
+[node name="Header" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.06
+anchor_right = 0.06
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 100.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.Header"
+
+[node name="StartArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = -0.23
+anchor_right = 1.0
+anchor_bottom = -0.23
+offset_left = -736.0
+offset_right = 64.0
+offset_bottom = 800.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.StartArt"
+
+[node name="ModeStart" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.151
+anchor_right = 1.0
+anchor_bottom = 0.151
+offset_left = -454.0
+offset_right = -210.0
+offset_bottom = 249.0
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+tooltip_text = "开战"
+
+[node name="BackToTitle" type="TextureButton" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -125.0
+offset_bottom = 100.0
+metadata/ui_texture = &"modes.BackToTitle"
+ignore_texture_size = true
+stretch_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "返回标题"
+
+[node name="ModesScroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.084
+anchor_top = 0.281
+anchor_right = 0.084
+anchor_bottom = 1.0
+offset_right = 348.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="ModesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 25
+
+[node name="identity" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "四人身份预览"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/identity"]
+layout_mode = 1
+offset_left = -4.0
+offset_right = 338.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option_active"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/identity"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.identity"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/identity"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/identity"]
+layout_mode = 1
+offset_left = 202.0
+offset_top = 7.0
+offset_right = 334.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "身份"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="guozhan" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/guozhan"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/guozhan"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.guozhan"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/guozhan"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/guozhan"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "国战"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="versus" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/versus"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/versus"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.versus"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/versus"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/versus"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "对决"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="boss" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/boss"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/boss"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.boss"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/boss"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/boss"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "挑战"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="doudizhu" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/doudizhu"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/doudizhu"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.doudizhu"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/doudizhu"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/doudizhu"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "斗地主"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="single" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/single"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/single"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.single"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/single"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/single"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "单挑"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="brawl" type="Button" parent="ModesScroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 80)
+tooltip_text = "仅迁移了模式外观，未接入玩法"
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+
+[node name="Plate" type="TextureRect" parent="ModesScroll/Rows/brawl"]
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 80.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.option"
+
+[node name="Thumbnail" type="TextureRect" parent="ModesScroll/Rows/brawl"]
+layout_mode = 1
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"mode.thumbnail.brawl"
+stretch_mode = 6
+
+[node name="Frame" type="TextureRect" parent="ModesScroll/Rows/brawl"]
+layout_mode = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 199.0
+offset_bottom = 79.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"modes.ModesScroll.Rows.identity.Frame"
+
+[node name="Caption" type="Label" parent="ModesScroll/Rows/brawl"]
+layout_mode = 1
+offset_left = 185.0
+offset_top = 7.0
+offset_right = 317.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "乱斗"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_constants/outline_size = 4
+
+[node name="Unavailable" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.488
+anchor_right = 1.0
+anchor_bottom = 0.488
+offset_left = -515.0
+offset_right = -150.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+vertical_alignment = 1
+horizontal_alignment = 1
+visible = false

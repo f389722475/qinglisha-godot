@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/original_pc/sha/sha_effect.gd" id="Player"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/response/check-gou_00000.png" id="T0"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/response/check-gou_00001.png" id="T1"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/response/check-gou_00002.png" id="T2"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/response/check-gou_00003.png" id="T3"]
+
+[sub_resource type="Animation" id="play"]
+length = 1
+step = 0.0166666666667
+tracks/0/type = "value"
+tracks/0/path = NodePath("S00:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333333333, 0.1, 0.166666666667, 0.233333333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [null, ExtResource("T0"), ExtResource("T1"), ExtResource("T2"), ExtResource("T3")]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("S00:transform")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333333333, 0.1, 0.166666666667, 0.233333333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform2D(1, -0, 0, 1, 0, -0), Transform2D(1, -0, 0, 1, -22.5, 1), Transform2D(1, -0, 0, 1, -18, 8), Transform2D(1, -0, 0, 1, -8, 8.5), Transform2D(1, -0, 0, 1, 0, -0.5)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("S00:self_modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {&"play": SubResource("play")}
+
+[node name="check" type="Node2D"]
+visible = false
+texture_filter = 2
+script = ExtResource("Player")
+clip = &"play"
+
+[node name="S00" type="Sprite2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Library")}

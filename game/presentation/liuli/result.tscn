@@ -1,0 +1,148 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://presentation/liuli/result.gd" id="r1"]
+
+[sub_resource type="StyleBoxFlat" id="frame_fallback"]
+bg_color = Color(0.132, 0.095, 0.075, 0.96)
+border_color = Color(0.58, 0.46, 0.36, 0.89)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="LiuliResult" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("r1")
+metadata/ui_theme = true
+mouse_filter = 0
+
+[node name="Veil" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.043, 0.029, 0.26)
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -426.0
+offset_top = 24.0
+offset_right = 426.0
+offset_bottom = 610.0
+mouse_filter = 2
+
+[node name="FrameFallback" type="Panel" parent="Panel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame_fallback")
+
+[node name="Frame" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Ribbon" type="TextureRect" parent="Panel"]
+layout_mode = 1
+offset_left = 23.0
+offset_top = -7.0
+offset_right = 237.0
+offset_bottom = 545.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="RibbonInfo" type="Label" parent="Panel"]
+layout_mode = 1
+offset_left = 49.0
+offset_top = 49.0
+offset_right = 209.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "单机身份\n\n胜负以本局规则为准\n不计等级或星级经验"
+vertical_alignment = 0
+theme_override_constants/line_spacing = 8
+autowrap_mode = 3
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 1
+offset_left = 251.0
+offset_top = 33.0
+offset_right = 750.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 25
+text = "对局结算"
+vertical_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+offset_left = 266.0
+offset_top = 90.0
+offset_right = 829.0
+offset_bottom = 472.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="ResultWord" type="TextureRect" parent="Panel"]
+layout_mode = 1
+offset_left = 173.0
+offset_top = 237.0
+offset_right = 669.0
+offset_bottom = 462.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -295.0
+offset_top = -69.0
+offset_right = 295.0
+offset_bottom = -18.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 13
+
+[node name="RestartMatch" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 45)
+theme_type_variation = &"Flat"
+text = "重新开始"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="FinishedLeave" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 45)
+theme_type_variation = &"Flat"
+text = "退出"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="LastReplayResult" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 45)
+theme_type_variation = &"Flat"
+text = "查看录像"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22

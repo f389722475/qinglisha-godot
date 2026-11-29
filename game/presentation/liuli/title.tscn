@@ -1,0 +1,166 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://presentation/liuli/title.gd" id="layout"]
+
+[node name="LiuliTitle" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+metadata/ui_theme = true
+script = ExtResource("layout")
+
+[node name="DecorativeSpineFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.DecorativeSpineFrame"
+stretch_mode = 6
+
+[node name="ZonePlate" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.55
+anchor_right = 1.0
+anchor_bottom = 0.893
+offset_left = -512.0
+offset_right = -127.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.ZonePlate"
+
+[node name="CopyrightPlate" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.CopyrightPlate"
+
+[node name="CornerPlate" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -578.0
+offset_bottom = 193.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.CornerPlate"
+
+[node name="AnnouncementsArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -441.0
+offset_top = -4.0
+offset_right = -351.0
+offset_bottom = 86.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.AnnouncementsArt"
+
+[node name="SupportArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -341.0
+offset_top = 6.0
+offset_right = -258.0
+offset_bottom = 89.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.SupportArt"
+
+[node name="CommunityArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -249.0
+offset_top = 6.0
+offset_right = -166.0
+offset_bottom = 89.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.CommunityArt"
+
+[node name="OfflineArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -177.0
+offset_bottom = 177.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.OfflineArt"
+
+[node name="OfflineMode" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -159.0
+offset_top = 6.0
+offset_right = -58.0
+offset_bottom = 113.0
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+tooltip_text = "单机模式"
+
+[node name="StartArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.75
+anchor_right = 0.75
+anchor_top = 0.49
+anchor_bottom = 0.49
+offset_left = -156.0
+offset_right = 156.0
+offset_top = -140.0
+offset_bottom = 140.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/ui_texture = &"title.StartArt"
+
+[node name="StartOffline" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.75
+anchor_top = 0.335
+anchor_right = 0.75
+anchor_bottom = 0.335
+offset_left = -145.0
+offset_right = 135.0
+offset_bottom = 255.0
+theme_type_variation = &"Flat"
+text = ""
+mouse_default_cursor_shape = 2
+tooltip_text = "进入本机单机模式；不连接服务器"
+
+[node name="AgeRating" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 58.0
+offset_top = -197.0
+offset_right = 122.0
+offset_bottom = -116.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"title.AgeRating"
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+offset_left = 94.0
+offset_top = 26.0
+offset_right = 271.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+text = "V1.10.1.0.1"
+vertical_alignment = 1
+metadata/ui_font = &"font.numeric"
+theme_override_colors/font_color = Color(0.98, 0.97, 0.93, 0.91)

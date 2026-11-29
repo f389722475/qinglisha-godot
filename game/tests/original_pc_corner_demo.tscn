@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/original_pc_corner_demo.gd" id="1_demo"]
+
+[node name="OriginalPCCornerDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_demo")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.223529, 0.196078, 0.168627, 1)
+
+[node name="SampleCanvas" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="SafeArea" type="Control" parent="SampleCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="Status" type="VBoxContainer" parent="."]
+layout_mode = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Status"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "原版 PC · 右上角组件"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Status"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79, 0.73, 0.65, 1)
+text = "加号 · 收起\n点击右上角 · Tab 切换图标"
+horizontal_alignment = 1

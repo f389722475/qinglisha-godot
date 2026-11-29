@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/original_pc/table/cards_candidate.tscn" id="1"]
+
+[node name="OriginalPCSpecialTricksLab" instance=ExtResource("1")]
+original_pc_card_lab = "identity-special-tricks-lab-0.1"

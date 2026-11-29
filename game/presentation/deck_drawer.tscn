@@ -1,0 +1,202 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Theme" path="res://presentation/handkill_theme.tres" id="asset_1"]
+[ext_resource type="Script" path="res://presentation/deck_drawer.gd" id="asset_2"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_skill_tittle_bg.png" id="asset_3"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/pub_arrow.png" id="asset_4"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_skill_name_bg.png" id="asset_5"]
+[ext_resource type="FontFile" path="res://assets/local/font/shousha.ttf" id="asset_6"]
+[ext_resource type="Script" path="res://presentation/card_strip.gd" id="asset_7"]
+[ext_resource type="PackedScene" path="res://presentation/card_tile.tscn" id="asset_8"]
+
+[sub_resource type="StyleBoxFlat" id="drawer_band"]
+bg_color = Color(0.043, 0.044, 0.034, 0.76)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id="card_tray"]
+bg_color = Color(0.28, 0.237, 0.183, 0.93)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="DeckDrawer" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+anchors_preset = 15
+theme = ExtResource("asset_1")
+script = ExtResource("asset_2")
+
+[node name="DeckDismiss" type="Button" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 0
+text = ""
+focus_mode = 0
+
+[node name="DarkBand" type="Panel" parent="."]
+layout_mode = 1
+anchor_top = 0.35
+anchor_right = 1.0
+anchor_bottom = 0.686
+grow_horizontal = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("drawer_band")
+
+[node name="Flange" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.277
+anchor_top = 0.282
+anchor_right = 0.723
+anchor_bottom = 0.352
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("asset_3")
+expand_mode = 1
+
+[node name="DeckTitle" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.289
+anchor_right = 0.5
+anchor_bottom = 0.346
+offset_left = -82.0
+offset_right = 64.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = "牌 库"
+theme_override_font_sizes/font_size = 29
+
+[node name="Arrow" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.303
+anchor_right = 0.5
+anchor_bottom = 0.329
+offset_left = 38.0
+offset_right = 62.0
+mouse_filter = 2
+texture = ExtResource("asset_4")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+self_modulate = Color(1, 0.82, 0.47, 1)
+
+[node name="Tray" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.246
+anchor_top = 0.39
+anchor_right = 0.824
+anchor_bottom = 0.635
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card_tray")
+
+[node name="Tab" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.394
+anchor_right = 0.22
+anchor_bottom = 0.627
+offset_left = -1.0
+offset_right = 38.0
+mouse_filter = 2
+texture = ExtResource("asset_5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TabLabel" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.395
+anchor_right = 0.22
+anchor_bottom = 0.626
+offset_left = -1.0
+offset_right = 38.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "牌\n表"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_6")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+theme_override_constants/line_spacing = -1
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.246
+anchor_top = 0.39
+anchor_right = 0.824
+anchor_bottom = 0.635
+offset_left = 9.0
+offset_top = 2.0
+offset_right = -9.0
+offset_bottom = -2.0
+mouse_filter = 2
+script = ExtResource("asset_7")
+centered = true
+card_size = Vector2(129, 172)
+
+[node name="DeckPrev" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.447
+anchor_right = 0.22
+anchor_bottom = 0.543
+offset_left = -45.0
+offset_right = -7.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = "‹"
+theme_override_font_sizes/font_size = 35
+tooltip_text = "上一页"
+
+[node name="DeckNext" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.824
+anchor_top = 0.447
+anchor_right = 0.824
+anchor_bottom = 0.543
+offset_left = 4.0
+offset_right = 53.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = "›"
+theme_override_font_sizes/font_size = 35
+tooltip_text = "下一页"
+
+[node name="Summary" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.24
+anchor_top = 0.636
+anchor_right = 0.824
+anchor_bottom = 0.678
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "牌组构成"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_6")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="SampleCard" parent="Cards" instance=ExtResource("asset_8")]
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.02
+anchor_right = 0.03
+anchor_bottom = 0.02
+offset_right = 117.0
+offset_bottom = 156.0

@@ -1,0 +1,53 @@
+[gd_resource type="Theme" load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/local/liuli/font/shousha.ttf" id="font"]
+[sub_resource type="FontVariation" id="clock_font"]
+base_font = ExtResource("font")
+variation_embolden = 0.65
+spacing_glyph = 2
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0.90, 0.74, 0.38, 0.86)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 16
+Label/colors/font_color = Color(0.95, 0.88, 0.69, 1)
+Label/colors/font_outline_color = Color(0.10, 0.066, 0.041, 0.95)
+Label/constants/outline_size = 3
+HudClock/base_type = &"Label"
+HudClock/fonts/font = SubResource("clock_font")
+RichTextLabel/colors/default_color = Color(0.91, 0.85, 0.71, 1)
+Flat/base_type = &"Button"
+Flat/styles/normal = SubResource("empty")
+Flat/styles/pressed = SubResource("empty")
+Flat/styles/hover = SubResource("empty")
+Flat/styles/disabled = SubResource("empty")
+Flat/styles/focus = SubResource("focus")
+Flat/colors/font_color = Color(0.97, 0.88, 0.63, 1)
+Flat/colors/font_hover_color = Color(1, 0.95, 0.71, 1)
+Flat/colors/font_pressed_color = Color(0.90, 0.74, 0.37, 1)
+Flat/colors/font_focus_color = Color(1, 0.94, 0.72, 1)
+Flat/colors/font_disabled_color = Color(0.64, 0.59, 0.50, 1)
+Flat/colors/font_outline_color = Color(0.16, 0.09, 0.03, 1)
+Flat/constants/outline_size = 3
+BattleSkill/base_type = &"Flat"
+BattleSkill/colors/font_color = Color(0.84, 0.72, 0.37, 1)
+BattleSkill/colors/font_hover_color = Color(0.94, 0.84, 0.46, 1)
+BattleSkill/colors/font_pressed_color = Color(0.76, 0.64, 0.31, 1)
+BattleSkill/colors/font_outline_color = Color(0.09, 0.13, 0.16, 0.94)
+BattleSkill/constants/outline_size = 4
+BattleAction/base_type = &"Flat"
+BattleAction/colors/font_color = Color(0.76, 0.76, 0.45, 1)
+BattleAction/colors/font_outline_color = Color(0.26, 0.29, 0.11, 0.98)
+BattleAction/constants/outline_size = 3

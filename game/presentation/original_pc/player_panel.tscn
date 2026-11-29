@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://presentation/original_pc/player_panel.gd" id="1_panel"]
+[ext_resource type="Shader" path="res://presentation/original_pc/player_defeat.gdshader" id="2_tone"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/player/game_player_frm_bg.png" id="3_shadow"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/player/game_name_newbg.png" id="4_name"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/player/game_hccnt_bg.png" id="5_hand"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_defeat"]
+resource_local_to_scene = true
+shader = ExtResource("2_tone")
+shader_parameter/defeated = false
+
+[node name="OriginalPCPlayerPanel" type="Control"]
+custom_minimum_size = Vector2(193, 271)
+layout_mode = 0
+offset_right = 193.0
+offset_bottom = 271.0
+mouse_filter = 2
+texture_filter = 2
+script = ExtResource("1_panel")
+
+[node name="FrameOrigin" type="Node2D" parent="."]
+material = SubResource("ShaderMaterial_defeat")
+position = Vector2(9, 25)
+
+[node name="FrameShadow" type="Sprite2D" parent="FrameOrigin"]
+position = Vector2(-9, -5)
+texture = ExtResource("3_shadow")
+centered = false
+z_index = 10
+
+[node name="FactionFrame" type="Sprite2D" parent="FrameOrigin"]
+use_parent_material = true
+centered = false
+z_index = 10
+
+[node name="Portrait" type="Sprite2D" parent="FrameOrigin"]
+use_parent_material = true
+position = Vector2(31, -25)
+centered = false
+z_index = 20
+
+[node name="NameBackground" type="NinePatchRect" parent="FrameOrigin"]
+offset_left = -3.0
+offset_top = 25.0
+offset_right = 34.0
+offset_bottom = 83.0
+mouse_filter = 2
+texture = ExtResource("4_name")
+patch_margin_left = 12
+patch_margin_top = 19
+patch_margin_right = 12
+patch_margin_bottom = 19
+z_index = 34
+
+[node name="Name" type="Node2D" parent="FrameOrigin"]
+position = Vector2(9, 29)
+z_index = 35
+
+[node name="Health" type="Node2D" parent="FrameOrigin"]
+position = Vector2(7, 197)
+z_index = 46
+
+[node name="HandBadge" type="Sprite2D" parent="FrameOrigin"]
+position = Vector2(-6, 199)
+texture = ExtResource("5_hand")
+centered = false
+z_index = 47
+
+[node name="Number" type="Node2D" parent="FrameOrigin/HandBadge"]
+
+[node name="DeathStamp" type="Sprite2D" parent="FrameOrigin"]
+visible = false
+position = Vector2(100.5, 116.5)
+z_index = 80
+
+[node name="Role" type="Sprite2D" parent="FrameOrigin"]
+use_parent_material = true
+position = Vector2(137, -4)
+centered = false
+z_index = 99

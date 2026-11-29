@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="青璃杀Godot"
+config/description="青璃杀 · 原生手杀牌桌"
+config/icon="res://branding/qingli-app.png"
+run/main_scene="res://developer/boot.tscn"
+boot_splash/image="res://branding/qingli-app.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=true
+boot_splash/bg_color=Color(0.04, 0.065, 0.085, 1)
+config/use_custom_user_dir=true
+config/custom_user_dir_name="QinglishaGodot"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[qingli]
+
+pc_presentation_only=true
+
+[autoload]
+
+ClientPrefs="*res://application/client_preferences.gd"
+VisualLoads="*res://presentation/visual_loads.gd"
+
+[display]
+
+window/size/viewport_width=1334
+window/size/viewport_height=750
+window/size/window_width_override=1334
+window/size/window_height_override=750
+; PC FIXED_AUTO is applied to the logical UI surfaces, not to the OS window.
+window/stretch/mode="disabled"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.windows="mobile"
+rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.046, 0.079, 0.078, 1)
+
+[editor]
+export/convert_text_resources_to_binary=false

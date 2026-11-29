@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/original_pc/table/military_candidate.tscn" id="1"]
+
+[node name="OriginalPCSkills" instance=ExtResource("1")]
+use_original_pc_skills = true

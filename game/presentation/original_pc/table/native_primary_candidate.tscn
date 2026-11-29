@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/original_pc/table/combined_candidate.tscn" id="1_host"]
+
+[node name="OriginalPCPrimary" instance=ExtResource("1_host")]
+use_original_pc_identity_deck = true

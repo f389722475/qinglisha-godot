@@ -1,0 +1,293 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/caocao.png" id="asset_1"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/guanyu.png" id="asset_2"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/zhangfei.png" id="asset_3"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/zhaoyun.png" id="asset_4"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/ganning.png" id="asset_5"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/huangyueying.png" id="asset_6"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_wei.png" id="asset_7"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_shu.png" id="asset_8"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_wu.png" id="asset_9"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_unknow.png" id="asset_10"]
+[ext_resource type="Shader" path="res://presentation/portrait_tone.gdshader" id="asset_11"]
+[ext_resource type="Theme" path="res://presentation/handkill_theme.tres" id="asset_12"]
+[ext_resource type="Script" path="res://presentation/hero_tile.gd" id="asset_13"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/headlight.png" id="asset_14"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_player_frm_bg.png" id="asset_15"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_player_mask_gray.png" id="asset_16"]
+[ext_resource type="FontFile" path="res://assets/local/font/shousha.ttf" id="asset_17"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_blood_green.png" id="asset_18"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_figure_zhu.png" id="asset_19"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_hccnt_bg.png" id="asset_20"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/dead_normal.png" id="asset_21"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_arena_selected.png" id="asset_22"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_other_tip_bg.png" id="asset_23"]
+
+[sub_resource type="ShaderMaterial" id="portrait_material"]
+resource_local_to_scene = true
+shader = ExtResource("asset_11")
+shader_parameter/defeated = false
+
+[node name="HeroTile" type="Button"]
+custom_minimum_size = Vector2(114, 155)
+offset_right = 157.0
+offset_bottom = 208.0
+theme = ExtResource("asset_12")
+theme_type_variation = &"BattleIcon"
+script = ExtResource("asset_13")
+portraits = Dictionary[String, Texture2D]({"caocao": ExtResource("asset_1"), "guanyu": ExtResource("asset_2"), "zhangfei": ExtResource("asset_3"), "zhaoyun": ExtResource("asset_4"), "ganning": ExtResource("asset_5"), "huangyueying": ExtResource("asset_6")})
+faction_frames = Dictionary[String, Texture2D]({"wei": ExtResource("asset_7"), "shu": ExtResource("asset_8"), "wu": ExtResource("asset_9"), "unknow": ExtResource("asset_10")})
+
+[node name="TurnGlow" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -17.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_14")
+expand_mode = 1
+visible = false
+self_modulate = Color(0.25, 1, 0.08, 0.95)
+
+[node name="Shadow" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_15")
+expand_mode = 1
+
+[node name="FactionFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_7")
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.136
+anchor_top = -0.058
+anchor_right = 0.985
+anchor_bottom = 0.987
+mouse_filter = 2
+texture = ExtResource("asset_1")
+expand_mode = 1
+material = SubResource("portrait_material")
+
+[node name="EquipmentShade" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.14
+anchor_top = 0.7
+anchor_right = 0.985
+anchor_bottom = 1.0
+offset_bottom = -1.0
+mouse_filter = 2
+texture = ExtResource("asset_16")
+expand_mode = 1
+visible = false
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 1
+anchor_top = 0.125
+anchor_right = 0.144
+anchor_bottom = 0.59
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "曹\n操"
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("asset_17")
+theme_override_colors/font_color = Color(1, 0.94, 0.81, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+theme_override_constants/line_spacing = -4
+
+[node name="Health" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.012
+anchor_top = 0.38
+anchor_right = 0.13
+anchor_bottom = 0.939
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 1
+
+[node name="SamplePip1" type="TextureRect" parent="Health"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 15)
+mouse_filter = 2
+texture = ExtResource("asset_18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SamplePip2" type="TextureRect" parent="Health"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 15)
+mouse_filter = 2
+texture = ExtResource("asset_18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SamplePip3" type="TextureRect" parent="Health"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 15)
+mouse_filter = 2
+texture = ExtResource("asset_18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SamplePip4" type="TextureRect" parent="Health"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 15)
+mouse_filter = 2
+texture = ExtResource("asset_18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Equipment" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.145
+anchor_top = 0.704
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = -3.0
+offset_bottom = -4.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_17")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = -3
+text_overrun_behavior = 3
+
+[node name="Identity" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -35.0
+offset_top = -5.0
+offset_right = 3.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("asset_19")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardCount" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -32.0
+offset_right = 38.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="CardCount"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_20")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="CardCount"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "4"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.98, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.065, 0.045, 1)
+theme_override_constants/outline_size = 5
+
+[node name="DefeatStamp" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.23
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.91
+mouse_filter = 2
+texture = ExtResource("asset_21")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="TargetGlow" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = -10.0
+offset_right = 9.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_22")
+expand_mode = 1
+visible = false
+
+[node name="TurnTag" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+visible = false
+
+[node name="Backdrop" type="TextureRect" parent="TurnTag"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_23")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="TurnTag"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "出牌 思考中…"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_17")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4

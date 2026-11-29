@@ -1,0 +1,15 @@
+{
+  "source": {
+    "lua51.dll": "9660626fa4ff5cfb41fc29bea052a3b8a09490f7079a99813dbb79325177cee9",
+    "app.views.GeneralShortcutOpView.ljbc": "f5f4f2ec8e0cce98036ad6f2074bb58aedb85be447841de8d8a49bb9354bf4ee"
+  },
+  "coordinate_system": "bottom-left, 175x233",
+  "cases": [
+    "single.self|87.500,145.625|3|#PJ_btn_huanpifu.png:155.0,110.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25",
+    "single.other|87.500,145.625|3|#PJ_btn_pinbi2.png:87.5,45.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25",
+    "room.self|87.500,145.625|3|#PJ_btn_dtbq.png:87.5,45.0@0.25|#PJ_btn_huanpifu.png:155.0,110.0@0.25|#PJ_btn_taici.png:20.0,110.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25",
+    "room.other|87.500,145.625|3|#PJ_btn_pinbi2.png:87.5,45.0@0.25|#PJ_btn_songhua.png:20.0,110.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25|#PJ_btn_zadan.png:155.0,110.0@0.25",
+    "room.self.free|87.500,145.625|3|#PJ_btn_dtbq.png:127.5,45.0@0.25|#PJ_btn_huanpifu.png:155.0,120.0@0.25|#PJ_btn_quanchangsonghua.png:47.5,45.0@0.25|#PJ_btn_taici.png:20.0,120.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25",
+    "single.dressing|87.500,145.625|3|#PJ_btn_huanpifu.png:155.0,110.0@0.25|#PJ_btn_wujiangxinxi.png:87.5,185.0@0.25|此武将无法换肤"
+  ]
+}

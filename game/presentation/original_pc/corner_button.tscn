@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://presentation/original_pc/corner_button.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/pub_corner_bg.png" id="2_corner"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/pubbtn_back.png" id="3_back"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/game_plus.png" id="4_plus"]
+[ext_resource type="Shader" path="res://presentation/original_pc/corner_tone.gdshader" id="5_tone"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tone"]
+resource_local_to_scene = true
+shader = ExtResource("5_tone")
+
+[node name="OriginalPCCornerButton" type="Button"]
+material = SubResource("ShaderMaterial_tone")
+anchors_preset = 1
+focus_mode = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_right = 100.0
+offset_bottom = 134.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+mouse_force_pass_scroll_events = false
+flat = true
+script = ExtResource("1_script")
+return_texture = ExtResource("3_back")
+menu_texture = ExtResource("4_plus")
+
+[node name="CornerPlate" type="Sprite2D" parent="."]
+use_parent_material = true
+texture = ExtResource("2_corner")
+centered = false
+flip_v = true
+
+[node name="Icon" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(69, 55)
+texture = ExtResource("3_back")

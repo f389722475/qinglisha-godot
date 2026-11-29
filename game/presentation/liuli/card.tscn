@@ -1,0 +1,117 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://presentation/liuli/card.gd" id="r2"]
+
+[sub_resource type="SystemFont" id="rank_font"]
+font_names = PackedStringArray("STHeiti", "SimHei", "Microsoft JhengHei", "Microsoft YaHei", "WenQuanYi Micro Hei", "Helvetica", "Arial", "Roboto", "Noto Sans", "Liberation Sans")
+
+[sub_resource type="StyleBoxFlat" id="selected"]
+bg_color = Color(0,0,0,0)
+border_color = Color(1,0.81,0.32,0.94)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="LiuliCard" type="Button"]
+offset_right = 102.0
+offset_bottom = 141.0
+custom_minimum_size = Vector2(70, 95)
+metadata/ui_theme = true
+theme_type_variation = &"Flat"
+script = ExtResource("r2")
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Rank" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.069
+anchor_top = 0.04
+anchor_right = 0.31
+anchor_bottom = 0.22
+mouse_filter = 2
+theme_override_fonts/font = SubResource("rank_font")
+theme_override_font_sizes/font_size = 20
+text = "9"
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.08, 0.075, 0.058, 1)
+theme_override_constants/outline_size = 0
+
+[node name="Suit" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.07
+anchor_top = 0.228
+anchor_right = 0.24
+anchor_bottom = 0.353
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "♠"
+vertical_alignment = 1
+metadata/ui_font = &"font.suit"
+theme_override_colors/font_color = Color(0.08, 0.075, 0.058, 1)
+theme_override_constants/outline_size = 0
+
+[node name="Disabled" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.07, 0.054, 0.04, 0.28)
+visible = false
+
+[node name="Selected" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selected")
+visible = false
+
+[node name="PublicAction" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.02
+anchor_top = 0.59
+anchor_right = 0.98
+anchor_bottom = 0.92
+mouse_filter = 2
+color = Color(0.10, 0.075, 0.048, 0.56)
+visible = false
+
+[node name="Actor" type="Label" parent="PublicAction"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.5
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Action" type="Label" parent="PublicAction"]
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3

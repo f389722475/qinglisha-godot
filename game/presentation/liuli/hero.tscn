@@ -1,0 +1,289 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://presentation/portrait_tone.gdshader" id="r1"]
+
+[ext_resource type="Script" path="res://presentation/liuli/hero.gd" id="r3"]
+
+[sub_resource type="StyleBoxFlat" id="plate"]
+bg_color = Color(0.205, 0.143, 0.115, 1)
+border_color = Color(0.15, 0.105, 0.08, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.035, 0.02, 0.017, 0.48)
+shadow_size = 4
+
+[sub_resource type="ShaderMaterial" id="tone"]
+resource_local_to_scene = true
+shader = ExtResource("r1")
+shader_parameter/defeated = false
+
+[sub_resource type="StyleBoxFlat" id="turn"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(0.18, 0.9, 0.09, 0.86)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.21, 1, 0.08, 0.68)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="target"]
+draw_center = false
+border_color = Color(1, 0.78, 0.31, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="LiuliHero" type="Button"]
+offset_right = 115.0
+offset_bottom = 157.0
+custom_minimum_size = Vector2(108, 150)
+metadata/ui_theme = true
+theme_type_variation = &"Flat"
+script = ExtResource("r3")
+
+[node name="TurnGlow" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+visible = false
+theme_override_styles/panel = SubResource("turn")
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="PickFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"hero.PickFrame"
+visible = false
+
+[node name="FactionRail" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+mouse_filter = 2
+expand_mode = 1
+material = SubResource("tone")
+stretch_mode = 6
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 1
+offset_left = 3.0
+offset_top = 24.0
+offset_right = 20.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "曹\n操"
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_constants/line_spacing = -4
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.05, 0.04, 0.96)
+
+[node name="Health" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -99.0
+offset_right = 18.0
+offset_bottom = -7.0
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 1
+
+[node name="RankFrame" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -34.0
+offset_right = 39.0
+offset_bottom = 16.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"hero.rank_frame"
+
+[node name="Identity" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -23.0
+offset_top = -9.0
+offset_right = 13.0
+offset_bottom = 26.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"role.cai"
+stretch_mode = 5
+
+[node name="DuelRole" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 24.0
+mouse_filter = 2
+visible = false
+theme_override_font_sizes/font_size = 18
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -9.0
+offset_right = 26.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Count"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"hero.hand_counter"
+
+[node name="Number" type="Label" parent="Count"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = 2.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.992, 0.966, 1)
+metadata/ui_font = &"font.handsha_hud"
+
+[node name="Equipment" type="Label" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -43.0
+offset_right = -5.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = ""
+vertical_alignment = 2
+theme_override_constants/line_spacing = -2
+
+[node name="Defeat" type="TextureRect" parent="."]
+layout_mode = 1
+offset_left = 25.0
+offset_top = 14.0
+offset_right = 102.0
+offset_bottom = 144.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"defeat.player"
+visible = false
+stretch_mode = 5
+
+[node name="TargetGlow" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+visible = false
+theme_override_styles/panel = SubResource("target")
+
+[node name="TurnTag" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 16.0
+mouse_filter = 2
+visible = false
+
+[node name="Backing" type="TextureRect" parent="TurnTag"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"hero.TurnTag.Backing"
+
+[node name="Caption" type="Label" parent="TurnTag"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "出牌 思考中…"
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.75, 0.86, 0.48, 1)
+
+[node name="SwapMark" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = -6.0
+offset_right = 18.0
+offset_bottom = 36.0
+mouse_filter = 2
+expand_mode = 1
+metadata/ui_texture = &"button.replace_candidate"
+visible = false

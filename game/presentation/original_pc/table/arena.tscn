@@ -1,0 +1,147 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://presentation/original_pc/table/table.gd" id="Board"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/board_surface/table_19_1.jpg" id="Tabletop"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/table_info/game_info_bg.png" id="Info"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/table_info/game_info_mark.png" id="Mark"]
+[ext_resource type="FontFile" path="res://assets/local/original_pc/player/wenq.ttf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/skill_input/pubui_tip.9.png" id="Tip"]
+[sub_resource type="Theme" id="NativeTheme"]
+default_font = ExtResource("Font")
+[sub_resource type="StyleBoxTexture" id="TipSkin"]
+texture = ExtResource("Tip")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[node name="OriginalPCArena" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("Board")
+theme = SubResource("NativeTheme")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("Tabletop")
+
+[node name="RoleRibbon" type="TextureRect" parent="."]
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("Info")
+
+[node name="MatchHelp" type="TextureButton" parent="."]
+ignore_texture_size = true
+stretch_mode = 0
+texture_normal = ExtResource("Mark")
+accessibility_name = "当前身份目标"
+
+[node name="RoleCounts" type="RichTextLabel" parent="."]
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Goal" type="Label" parent="."]
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="RoundClock" type="Label" parent="."]
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="DeckView" type="TextureButton" parent="."]
+
+
+[node name="Seat_0" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Seat_1" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Seat_2" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Seat_3" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="SortHand" type="TextureButton" parent="."]
+stretch_mode = 5
+ignore_texture_size = true
+mouse_default_cursor_shape = 2
+
+[node name="MatchHistory" type="TextureButton" parent="."]
+stretch_mode = 5
+ignore_texture_size = true
+mouse_default_cursor_shape = 2
+
+[node name="PlayedCards" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="."]
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MatchControls" type="HBoxContainer" parent="."]
+mouse_filter = 2
+
+[node name="ResponseBand" type="TextureRect" parent="."]
+mouse_filter = 2
+
+[node name="Detail" type="Label" parent="."]
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandStrip" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="SkillArea" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="SkillCaption" type="Button" parent="SkillArea"]
+
+
+[node name="SkillVariants" type="VBoxContainer" parent="SkillArea"]
+
+
+[node name="MenuPopup" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="HistoryPopup" type="Panel" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="DeckCounter" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="Result" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="HelpPopup" type="Panel" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -57.0
+offset_right = 190.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("TipSkin")
+
+[node name="Text" type="Label" parent="HelpPopup"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26

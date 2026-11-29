@@ -1,0 +1,160 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/local/ui/card_face.png" id="public_face"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/card3.png" id="asset_2"]
+[ext_resource type="Theme" path="res://presentation/handkill_theme.tres" id="asset_3"]
+[ext_resource type="Script" path="res://presentation/card_tile.gd" id="asset_4"]
+[ext_resource type="Texture2D" path="res://assets/local/card/sha.png" id="sample_art"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/card_title/sha.png" id="asset_6"]
+[ext_resource type="FontFile" path="res://assets/local/font/shousha.ttf" id="asset_7"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/cardequipd.png" id="asset_8"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/cardselected.png" id="asset_9"]
+
+[node name="CardTile" type="Button"]
+theme = ExtResource("asset_3")
+theme_type_variation = &"BattleIcon"
+custom_minimum_size = Vector2(80, 107)
+offset_right = 132.0
+offset_bottom = 176.0
+script = ExtResource("asset_4")
+hand_face = ExtResource("asset_2")
+public_face = ExtResource("public_face")
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_2")
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.067
+anchor_top = 0.337
+anchor_right = 0.933
+anchor_bottom = 0.949
+mouse_filter = 2
+texture = ExtResource("sample_art")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BasicTitle" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.235
+anchor_top = 0.018
+anchor_right = 0.876
+anchor_bottom = 0.338
+mouse_filter = 2
+texture = ExtResource("asset_6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LongTitle" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.208
+anchor_top = 0.039
+anchor_right = 0.954
+anchor_bottom = 0.236
+mouse_filter = 2
+texture = ExtResource("asset_6")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Type" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.243
+anchor_top = 0.209
+anchor_right = 0.926
+anchor_bottom = 0.348
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "锦囊"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_7")
+theme_override_colors/font_color = Color(0.39, 0.33, 0.21, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 0
+horizontal_alignment = 1
+visible = false
+
+[node name="Rank" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.077
+anchor_top = 0.035
+anchor_right = 0.32
+anchor_bottom = 0.165
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "5"
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.12, 0.075, 0.043, 1)
+
+[node name="Suit" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.07
+anchor_top = 0.155
+anchor_right = 0.3
+anchor_bottom = 0.3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "♣"
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.12, 0.075, 0.043, 1)
+
+[node name="Range" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.29
+anchor_top = 0.762
+anchor_right = 0.926
+anchor_bottom = 0.943
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "范围 1"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_7")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+visible = false
+
+[node name="EquipTag" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.07
+anchor_top = 0.713
+anchor_right = 0.931
+anchor_bottom = 0.94
+mouse_filter = 2
+texture = ExtResource("asset_8")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Unavailable" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.035
+anchor_top = 0.035
+anchor_right = 0.965
+anchor_bottom = 0.965
+mouse_filter = 2
+visible = false
+color = Color(0.082, 0.056, 0.03, 0.41)
+
+[node name="Selection" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_9")
+expand_mode = 1
+visible = false

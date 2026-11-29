@@ -1,0 +1,796 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="PackedScene" path="res://presentation/hero_tile.tscn" id="asset_1"]
+[ext_resource type="PackedScene" path="res://presentation/card_tile.tscn" id="asset_2"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_btn_txt_confirm.png" id="asset_3"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_btn_txt_over.png" id="asset_4"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_btn_txt_cancel.png" id="asset_5"]
+[ext_resource type="Script" path="res://presentation/table_view.gd" id="asset_6"]
+[ext_resource type="Theme" path="res://presentation/handkill_theme.tres" id="asset_7"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/landscape.jpg" id="table_background"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_info_bg.png" id="asset_9"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_info_mark.png" id="asset_10"]
+[ext_resource type="FontFile" path="res://assets/local/font/shousha.ttf" id="asset_11"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_menu_bg.png" id="asset_12"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_plus.png" id="asset_13"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_cardstack.png" id="asset_14"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_shu.png" id="asset_15"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/guanyu.png" id="asset_16"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_figure_zhu.png" id="asset_17"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_wei.png" id="asset_18"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/caocao.png" id="asset_19"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_figure_unknow.png" id="asset_20"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/chara_face_frame_wu.png" id="asset_21"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/ganning.png" id="asset_22"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/face/zhaoyun.png" id="asset_23"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/state4.png" id="asset_24"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_chat_bg.png" id="asset_25"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_chat_btn.png" id="asset_26"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_midtips_bg.png" id="asset_27"]
+[ext_resource type="Script" path="res://presentation/card_strip.gd" id="asset_28"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/game_hccnt_bg.png" id="asset_29"]
+[ext_resource type="PackedScene" path="res://presentation/deck_drawer.tscn" id="asset_30"]
+[ext_resource type="Texture2D" path="res://assets/local/shousha/timebar_bg2.png" id="response_bg"]
+
+[sub_resource type="StyleBoxFlat" id="popup"]
+bg_color = Color(0.105, 0.086, 0.063, 0.94)
+border_color = Color(0.58, 0.46, 0.31, 0.89)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="Arena" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+anchors_preset = 15
+script = ExtResource("asset_6")
+theme = ExtResource("asset_7")
+confirm_glyph = ExtResource("asset_3")
+end_glyph = ExtResource("asset_4")
+cancel_glyph = ExtResource("asset_5")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("table_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.050, 0.039, 0.024, 0.085)
+
+[node name="HelpRibbon" type="TextureRect" parent="."]
+layout_mode = 1
+offset_left = 67.0
+offset_right = 410.0
+offset_bottom = 55.0
+mouse_filter = 2
+texture = ExtResource("asset_9")
+expand_mode = 1
+
+[node name="MatchHelp" type="Button" parent="."]
+layout_mode = 1
+offset_left = 67.0
+offset_top = 10.0
+offset_right = 120.0
+offset_bottom = 64.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = ""
+icon = ExtResource("asset_10")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 46
+tooltip_text = "身份目标"
+
+[node name="Goal" type="Label" parent="."]
+layout_mode = 1
+offset_left = 124.0
+offset_top = 5.0
+offset_right = 394.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = "消灭所有反贼和内奸"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(0.98, 0.925, 0.79, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+
+[node name="RoundClock" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -407.0
+offset_top = 6.0
+offset_right = -192.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+text = "00:00 第1轮"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+
+[node name="MenuShell" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -139.0
+offset_bottom = 119.0
+mouse_filter = 2
+texture = ExtResource("asset_12")
+expand_mode = 1
+
+[node name="MatchMenu" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -93.0
+offset_top = 7.0
+offset_right = -25.0
+offset_bottom = 84.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = ""
+icon = ExtResource("asset_13")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 45
+tooltip_text = "牌局菜单"
+
+[node name="DeckView" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -189.0
+offset_top = 7.0
+offset_right = -129.0
+offset_bottom = 83.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+text = ""
+tooltip_text = "查看公开牌组构成"
+
+[node name="Stack" type="TextureRect" parent="DeckView"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -6.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_14")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Remaining" type="Label" parent="DeckView"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 18.0
+offset_right = -2.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 25
+text = "59"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_colors/font_outline_color = Color(0.12, 0.073, 0.042, 1)
+theme_override_constants/outline_size = 5
+
+[node name="ViewText" type="Label" parent="DeckView"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "查看"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="Seat_0" parent="." instance=ExtResource("asset_1")]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = -229.0
+offset_right = -57.0
+offset_bottom = -8.0
+focus_mode = 0
+
+[node name="FactionFrame" parent="Seat_0"]
+texture = ExtResource("asset_15")
+
+[node name="Portrait" parent="Seat_0"]
+texture = ExtResource("asset_16")
+
+[node name="Name" parent="Seat_0"]
+text = "关\n羽"
+
+[node name="Identity" parent="Seat_0"]
+texture = ExtResource("asset_17")
+
+[node name="CardCount" parent="Seat_0"]
+visible = false
+
+[node name="TurnGlow" parent="Seat_0"]
+visible = true
+
+[node name="Seat_1" parent="." instance=ExtResource("asset_1")]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.242
+anchor_right = 1.0
+anchor_bottom = 0.242
+offset_left = -209.0
+offset_top = -1.0
+offset_right = -52.0
+offset_bottom = 207.0
+focus_mode = 0
+
+[node name="FactionFrame" parent="Seat_1"]
+texture = ExtResource("asset_18")
+
+[node name="Portrait" parent="Seat_1"]
+texture = ExtResource("asset_19")
+
+[node name="Name" parent="Seat_1"]
+text = "曹\n操"
+
+[node name="Identity" parent="Seat_1"]
+texture = ExtResource("asset_20")
+
+[node name="Seat_2" parent="." instance=ExtResource("asset_1")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -79.0
+offset_top = 23.0
+offset_right = 78.0
+offset_bottom = 231.0
+focus_mode = 0
+
+[node name="FactionFrame" parent="Seat_2"]
+texture = ExtResource("asset_21")
+
+[node name="Portrait" parent="Seat_2"]
+texture = ExtResource("asset_22")
+
+[node name="Name" parent="Seat_2"]
+text = "甘\n宁"
+
+[node name="Identity" parent="Seat_2"]
+texture = ExtResource("asset_20")
+
+[node name="Seat_3" parent="." instance=ExtResource("asset_1")]
+layout_mode = 1
+anchor_top = 0.242
+anchor_bottom = 0.242
+offset_left = 52.0
+offset_top = -1.0
+offset_right = 209.0
+offset_bottom = 207.0
+focus_mode = 0
+
+[node name="FactionFrame" parent="Seat_3"]
+texture = ExtResource("asset_15")
+
+[node name="Portrait" parent="Seat_3"]
+texture = ExtResource("asset_23")
+
+[node name="Name" parent="Seat_3"]
+text = "赵\n云"
+
+[node name="Identity" parent="Seat_3"]
+texture = ExtResource("asset_20")
+
+[node name="PhaseArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = -307.0
+offset_right = 160.0
+offset_bottom = -263.0
+mouse_filter = 2
+texture = ExtResource("asset_24")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SortHand" type="Button" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = -256.0
+offset_right = 152.0
+offset_bottom = -192.0
+theme_type_variation = &"BattleUtility"
+mouse_default_cursor_shape = 2
+text = "整理"
+tooltip_text = "切换手牌排序"
+
+[node name="MatchHistory" type="Button" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = -187.0
+offset_right = 152.0
+offset_bottom = -123.0
+theme_type_variation = &"BattleUtility"
+mouse_default_cursor_shape = 2
+text = "记录"
+tooltip_text = "查看公开对局记录"
+
+[node name="ChatShell" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -114.0
+offset_right = 144.0
+mouse_filter = 2
+texture = ExtResource("asset_25")
+expand_mode = 1
+
+[node name="ChatSlot" type="Button" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -81.0
+offset_right = 88.0
+offset_bottom = -11.0
+theme_type_variation = &"BattleIcon"
+mouse_default_cursor_shape = 2
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.66)
+text = ""
+icon = ExtResource("asset_26")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 44
+disabled = true
+tooltip_text = "单机预览未接入聊天"
+
+[node name="PlayedCards" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.59
+offset_left = -193.0
+offset_right = 193.0
+mouse_filter = 2
+alignment = 1
+
+[node name="PlayedPreview" parent="PlayedCards" instance=ExtResource("asset_2")]
+layout_mode = 2
+custom_minimum_size = Vector2(97, 129)
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="PlayedLabel" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.531
+anchor_right = 0.5
+anchor_bottom = 0.58
+offset_left = -180.0
+offset_right = 180.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "曹操 使用"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="PromptBand" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.11
+anchor_top = 0.58
+anchor_right = 0.89
+anchor_bottom = 0.618
+mouse_filter = 2
+texture = ExtResource("asset_27")
+expand_mode = 1
+
+[node name="Prompt" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.105
+anchor_top = 0.577
+anchor_right = 0.895
+anchor_bottom = 0.618
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "请选择目标"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="MatchControls" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.54
+anchor_top = 0.618
+anchor_right = 0.54
+anchor_bottom = 0.699
+offset_left = -285.0
+offset_right = 285.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ConfirmPreview" type="Button" parent="MatchControls"]
+layout_mode = 2
+theme_type_variation = &"BattleConfirm"
+mouse_default_cursor_shape = 2
+text = ""
+custom_minimum_size = Vector2(221, 55)
+icon = ExtResource("asset_3")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 112
+
+[node name="EndPreview" type="Button" parent="MatchControls"]
+layout_mode = 2
+theme_type_variation = &"BattleSecondary"
+mouse_default_cursor_shape = 2
+text = ""
+custom_minimum_size = Vector2(180, 50)
+icon = ExtResource("asset_4")
+icon_alignment = 1
+expand_icon = true
+theme_override_constants/icon_max_width = 151
+
+[node name="ResponseBand" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.282
+anchor_top = 0.696
+anchor_right = 0.718
+anchor_bottom = 0.733
+mouse_filter = 2
+texture = ExtResource("response_bg")
+expand_mode = 1
+
+[node name="Detail" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.168
+anchor_top = 0.696
+anchor_right = 0.833
+anchor_bottom = 0.733
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HandStrip" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -207.0
+offset_right = -347.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("asset_28")
+card_size = Vector2(141, 188)
+lift = 17.0
+
+[node name="HandPreview1" parent="HandStrip" instance=ExtResource("asset_2")]
+layout_mode = 1
+offset_top = 17.0
+offset_right = 141.0
+offset_bottom = 205.0
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="HandPreview2" parent="HandStrip" instance=ExtResource("asset_2")]
+layout_mode = 1
+offset_left = 142.0
+offset_top = 17.0
+offset_right = 283.0
+offset_bottom = 205.0
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="HandPreview3" parent="HandStrip" instance=ExtResource("asset_2")]
+layout_mode = 1
+offset_left = 284.0
+offset_top = 17.0
+offset_right = 425.0
+offset_bottom = 205.0
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="HandPreview4" parent="HandStrip" instance=ExtResource("asset_2")]
+layout_mode = 1
+offset_left = 426.0
+offset_top = 17.0
+offset_right = 567.0
+offset_bottom = 205.0
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="HandPreview5" parent="HandStrip" instance=ExtResource("asset_2")]
+layout_mode = 1
+offset_left = 568.0
+offset_top = 17.0
+offset_right = 709.0
+offset_bottom = 205.0
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+
+[node name="SkillArea" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -343.0
+offset_top = -173.0
+offset_right = -227.0
+offset_bottom = -45.0
+mouse_filter = 2
+
+[node name="SkillCaption" type="Button" parent="SkillArea"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_type_variation = &"BattleSkillLit"
+mouse_default_cursor_shape = 2
+text = "武圣"
+tooltip_text = "武将技能说明"
+
+[node name="SkillVariants" type="VBoxContainer" parent="SkillArea"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="OwnCardCount" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = -44.0
+offset_right = -225.0
+offset_bottom = -2.0
+mouse_filter = 2
+
+[node name="Stack" type="TextureRect" parent="OwnCardCount"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 45.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("asset_29")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="OwnCardCount"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "4/5"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.99, 0.91, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+
+[node name="HistoryPopup" type="Panel" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_top = -444.0
+offset_right = 531.0
+offset_bottom = -109.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("popup")
+visible = false
+
+[node name="Heading" type="Label" parent="HistoryPopup"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 15.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 44.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "对局记录"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+
+[node name="History" type="RichTextLabel" parent="HistoryPopup"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 47.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_following = true
+mouse_filter = 0
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="MenuPopup" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 89.0
+offset_right = -47.0
+offset_bottom = 236.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("popup")
+visible = false
+
+[node name="MatchSound" type="Button" parent="MenuPopup"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 47.0
+grow_horizontal = 2
+theme_type_variation = &"BattleSecondary"
+mouse_default_cursor_shape = 2
+text = "音效：开"
+
+[node name="MatchSpeed" type="Button" parent="MenuPopup"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 53.0
+offset_right = -12.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_type_variation = &"BattleSecondary"
+mouse_default_cursor_shape = 2
+text = "加速：关"
+
+[node name="LeaveMatch" type="Button" parent="MenuPopup"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 98.0
+offset_right = -12.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_type_variation = &"BattleSecondary"
+mouse_default_cursor_shape = 2
+text = "返回选将"
+
+[node name="HelpPopup" type="Panel" parent="."]
+layout_mode = 1
+offset_left = 68.0
+offset_top = 68.0
+offset_right = 406.0
+offset_bottom = 192.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("popup")
+visible = false
+
+[node name="Title" type="Label" parent="HelpPopup"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 13.0
+offset_top = 6.0
+offset_right = -13.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+text = "身份目标"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 4
+
+[node name="Text" type="Label" parent="HelpPopup"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 42.0
+offset_right = -14.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+text = ""
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("asset_11")
+theme_override_colors/font_color = Color(1, 0.88, 0.59, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.105, 0.054, 1)
+theme_override_constants/outline_size = 1
+autowrap_mode = 3
+
+[node name="DeckDrawer" parent="." instance=ExtResource("asset_30")]
+visible = false
+layout_mode = 1
+
+[editable path="Seat_0"]
+[editable path="Seat_1"]
+[editable path="Seat_2"]
+[editable path="Seat_3"]

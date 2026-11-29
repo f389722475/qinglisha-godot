@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/original_pc/sha/sha_effect.gd" id="Script"]
+[ext_resource type="Shader" path="res://presentation/original_pc/sha/sha_premult.gdshader" id="Blend"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-00.png" id="T0"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-01.png" id="T1"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-02.png" id="T2"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-03.png" id="T3"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-04.png" id="T4"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-05.png" id="T5"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-06.png" id="T6"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-07.png" id="T7"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-08.png" id="T8"]
+[ext_resource type="Texture2D" path="res://assets/local/original_pc/recover/center-09.png" id="T9"]
+
+[sub_resource type="ShaderMaterial" id="Premul"]
+shader = ExtResource("Blend")
+
+[sub_resource type="Animation" id="Timeline"]
+length = 0.333333333333
+step = 0.0166666666667
+tracks/0/type = "value"
+tracks/0/path = NodePath("Glow:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333333333, 0.0666666666667, 0.1, 0.133333333333, 0.166666666667, 0.2, 0.233333333333, 0.266666666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("T0"), ExtResource("T1"), ExtResource("T2"), ExtResource("T3"), ExtResource("T4"), ExtResource("T5"), ExtResource("T6"), ExtResource("T7"), ExtResource("T8"), ExtResource("T9")]
+}
+
+[sub_resource type="AnimationLibrary" id="Animations"]
+_data = {&"recover_center": SubResource("Timeline")}
+
+[node name="recover_center" type="Node2D"]
+visible = false
+texture_filter = 2
+script = ExtResource("Script")
+clip = &"recover_center"
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+rotation_degrees = 0
+scale = Vector2(1, 1)
+self_modulate = Color(1, 1, 1, 1)
+visible = true
+material = SubResource("Premul")
+texture = ExtResource("T0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Animations")}

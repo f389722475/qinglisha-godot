@@ -1,0 +1,309 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://presentation/original_pc/live/choice_lab.gd" id="1_lab"]
+[ext_resource type="Script" path="res://application/match_session.gd" id="2_session"]
+[ext_resource type="PackedScene" path="res://presentation/original_pc/corner_button.tscn" id="3_corner"]
+[ext_resource type="Texture2D" path="res://assets/local/liuli/board/table.jpg" id="4_table"]
+[ext_resource type="FontFile" path="res://assets/local/original_pc/player/wenq.ttf" id="5_font"]
+
+[sub_resource type="StyleBoxFlat" id="base_button"]
+bg_color = Color(0.166, 0.137, 0.104, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.44, 0.36, 0.25, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 11.0
+content_margin_right = 11.0
+
+[sub_resource type="StyleBoxFlat" id="bright_button"]
+bg_color = Color(0.38, 0.29, 0.157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.61, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 11.0
+content_margin_right = 11.0
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.83, 0.51, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="dim_button"]
+bg_color = Color(0.12, 0.107, 0.09, 0.70)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 11.0
+content_margin_right = 11.0
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.103, 0.09, 0.075, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.435, 0.347, 0.229, 0.80)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="Theme" id="warm_theme"]
+default_font = ExtResource("5_font")
+default_font_size = 18
+Button/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.57, 0.48, 0.95)
+Button/styles/normal = SubResource("base_button")
+Button/styles/hover = SubResource("bright_button")
+Button/styles/pressed = SubResource("bright_button")
+Button/styles/focus = SubResource("focus")
+Button/styles/disabled = SubResource("dim_button")
+CommitButton/base_type = &"Button"
+CommitButton/styles/normal = SubResource("bright_button")
+Label/colors/font_color = Color(0.96, 0.92, 0.82, 1)
+Label/colors/font_outline_color = Color(0.08, 0.056, 0.036, 0.94)
+Label/constants/outline_size = 4
+PanelContainer/styles/panel = SubResource("panel")
+HBoxContainer/constants/separation = 8
+VBoxContainer/constants/separation = 6
+
+[sub_resource type="StyleBoxFlat" id="notice_panel"]
+bg_color = Color(0.074, 0.057, 0.046, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="scroll_panel"]
+
+[sub_resource type="StyleBoxFlat" id="corner_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.83, 0.51, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+expand_margin_left = -34.0
+expand_margin_top = -21.0
+expand_margin_right = -110.0
+expand_margin_bottom = -45.0
+
+[node name="OriginalPCChoiceLab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+theme = SubResource("warm_theme")
+script = ExtResource("1_lab")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_table")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Tint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.085, 0.063, 0.046, 0.48)
+
+[node name="Session" type="Node" parent="."]
+script = ExtResource("2_session")
+
+[node name="Surface" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Table" type="Control" parent="Surface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Header" type="VBoxContainer" parent="Surface/Table"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Surface/Table/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.9, 0.66, 1.0)
+theme_override_font_sizes/font_size = 29
+text = "身份牌桌"
+
+[node name="Status" type="Label" parent="Surface/Table/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "原版 PC · 实局验证"
+
+[node name="Actors" type="Control" parent="Surface/Table"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Effects" type="Node2D" parent="Surface/Table"]
+z_index = 130
+
+[node name="Notice" type="Label" parent="Surface/Table"]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_styles/normal = SubResource("notice_panel")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Decision" type="VBoxContainer" parent="Surface/Table"]
+layout_mode = 0
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="Surface/Table/Decision"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Variants" type="HBoxContainer" parent="Surface/Table/Decision"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Surface/Table/Decision"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="HandPanel" type="PanelContainer" parent="Surface/Table"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="HandGroup" type="VBoxContainer" parent="Surface/Table/HandPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HandCount" type="Label" parent="Surface/Table/HandPanel/HandGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "手牌"
+
+[node name="HandScroll" type="ScrollContainer" parent="Surface/Table/HandPanel/HandGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("scroll_panel")
+follow_focus = true
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+
+[node name="Hand" type="HBoxContainer" parent="Surface/Table/HandPanel/HandGroup/HandScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 7
+
+[node name="Shade" type="ColorRect" parent="Surface"]
+visible = false
+z_index = 200
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_force_pass_scroll_events = false
+color = Color(0.061, 0.043, 0.032, 0.66)
+
+[node name="MenuPanel" type="PanelContainer" parent="Surface/Shade"]
+layout_mode = 0
+custom_minimum_size = Vector2(280, 0)
+
+[node name="Menu" type="VBoxContainer" parent="Surface/Shade/MenuPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Surface/Shade/MenuPanel/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+theme_override_font_sizes/font_size = 24
+text = "对局菜单"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="Surface/Shade/MenuPanel/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "返回牌桌"
+
+[node name="Restart" type="Button" parent="Surface/Shade/MenuPanel/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "重开这局"
+
+[node name="Replay" type="Button" parent="Surface/Shade/MenuPanel/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "观看上一场录像"
+
+[node name="Leave" type="Button" parent="Surface/Shade/MenuPanel/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "离开本局"
+
+[node name="MenuMessage" type="Label" parent="Surface/Shade/MenuPanel/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Corner" parent="Surface" instance=ExtResource("3_corner")]
+z_index = 201
+theme_override_styles/focus = SubResource("corner_focus")
+glyph = 1
