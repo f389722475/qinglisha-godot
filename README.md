@@ -14,4 +14,4 @@
 & $Godot --headless --path game --script res://tests/test_rules.gd
 ```
 
-目录 `game/` 是实际 Godot 项目。源码沿用 GPLv3，见 [LICENSE](LICENSE) 和 [来源与署名](NOTICE.md)。第三方素材及上游引擎不因本仓库的源码许可证而获得额外许可。
+目录 `game/` 是实际 Godot 项目。源码沿用 GPLv3，见 [LICENSE](LICENSE) 和 [来源与署名](NOTICE.md)。
